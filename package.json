@@ -1,0 +1,26 @@
+{
+  "name": "arcade-kit",
+  "version": "1.0.0",
+  "description": "Shared tooling for the free-play browser games: offline cache, local server, UI test runner, gated Pages deploy.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "repository": "github:Evirtual/arcade-kit",
+  "bin": {
+    "arcade-kit": "bin/arcade-kit.mjs"
+  },
+  "files": [
+    "bin/",
+    "tools/",
+    "runtime/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/kit.test.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.49.1"
+  }
+}

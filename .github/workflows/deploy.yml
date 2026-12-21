@@ -1,0 +1,70 @@
+# Reusable test-and-deploy pipeline for the free-play games. A game calls it from its own deploy.yml:
+#   jobs:
+#     kit:
+#       uses: Evirtual/arcade-kit/.github/workflows/deploy.yml@v1.0.0
+# The caller sets the triggers, permissions (contents: read, pages: write, id-token: write) and concurrency.
+# Every run: engine tests, the served kit files match the pinned kit, the offline file list, and the in-browser
+# UI tests in Chromium. Only if all pass, and only for main, does the game go live on GitHub Pages,
+# stamped with its commit id.
+name: arcade-kit test and deploy
+on:
+  workflow_call:
+
+env:
+  # The release this file belongs to. Keep it equal to package.json's version (tests/kit.test.mjs checks).
+  KIT_WORKFLOW_VERSION: '1.0.0'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install the pinned kit
+        run: npm ci
+      - name: Kit workflow and kit package are the same release
+        run: |
+          pkg="$(npx --no-install arcade-kit --version)"
+          if [ "$pkg" != "$KIT_WORKFLOW_VERSION" ]; then
+            echo "::warning::package.json pins arcade-kit $pkg but deploy.yml uses the $KIT_WORKFLOW_VERSION workflow. Bump both: npx arcade-kit bump vX.Y.Z"
+          else
+            echo "arcade-kit $pkg"
+          fi
+      - name: Engine tests
+        run: npm test
+      - name: Served kit files match the pinned kit
+        run: npx --no-install arcade-kit sync --check
+      - name: Offline file list is current
+        run: npx --no-install arcade-kit precache --check
+      - name: Install Chromium for the UI tests
+        run: npx --no-install arcade-kit install-browser --with-deps
+      - name: UI tests in a real browser
+        run: npx --no-install arcade-kit test-ui
+        env:
+          CI: 'true'
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # a fresh checkout without node_modules: only the game's own files are published
+      - uses: actions/checkout@v4
+      - name: Stamp the release
+        run: |
+          short="${GITHUB_SHA::7}"
+          sed -i "s/^const BUILD = 'dev';/const BUILD = '${short}';/" sw.js
+          grep -q "const BUILD = '${short}';" sw.js
+          printf '{"commit":"%s","date":"%s"}\n' "$short" "$(git show -s --format=%cI HEAD)" > version.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
