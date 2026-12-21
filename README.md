@@ -78,7 +78,9 @@ without deploying.
 
 1. Edit here. Served files live in `runtime/`, tools in `tools/`, the command line in `bin/arcade-kit.mjs`,
    the pipeline in `.github/workflows/deploy.yml`.
-2. `npm test` runs the kit's own tests.
+2. `npm test` runs the kit's own tests. If you change `runtime/sw.js`, also run `npm run test:browser` (Edge locally): it
+   checks against a server that caches like GitHub Pages that a release shows at once, on a new visit and on reload,
+   that offline play still works, and that a new BUILD precaches the new files.
 3. To try an unreleased change in a game before tagging: `npm pack` here, then in the game
    `npm install --no-save ../arcade-kit/arcade-kit-X.Y.Z.tgz` and run its tests. `npm install` puts the pinned
    release back.
