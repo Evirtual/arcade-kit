@@ -94,6 +94,8 @@ test('serve serves the folder and nothing outside it', async () => {
     let r = await fetch(base + '/');
     assert.equal(r.status, 200);
     assert.match(r.headers.get('content-type'), /text\/html/);
+    writeFileSync(join(dir, 'og-image.jpg'), 'x');
+    assert.equal((await fetch(base + '/og-image.jpg')).headers.get('content-type'), 'image/jpeg');
     r = await fetch(base + '/%2e%2e/%2e%2e/etc/passwd');
     assert.ok([403, 404].includes(r.status));
     r = await fetch(base + '/__icon/evil.png', { method: 'PUT', body: 'x' });
