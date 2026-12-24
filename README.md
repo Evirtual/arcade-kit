@@ -43,7 +43,7 @@ What the served files do:
   "kit": "arcade-kit sync"
 },
 "devDependencies": {
-  "arcade-kit": "github:Evirtual/arcade-kit#v1.0.0"
+  "arcade-kit": "github:Evirtual/arcade-kit#v1.0.2"
 }
 ```
 
@@ -65,7 +65,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   kit:
-    uses: Evirtual/arcade-kit/.github/workflows/deploy.yml@v1.0.0
+    uses: Evirtual/arcade-kit/.github/workflows/deploy.yml@v1.0.2
 ```
 
 Commit `package-lock.json`: it pins the exact kit commit, and CI installs with `npm ci`.
@@ -73,6 +73,9 @@ Each game's Pages source must be "GitHub Actions" (Settings, Pages).
 
 The pipeline only deploys pushes to `main`. A pull request, or "Run workflow" on another branch, runs the tests
 without deploying.
+
+If a deploy fails after the tests passed, the pipeline tries it once more by itself. "Re-run failed jobs" on
+GitHub also works: each attempt uploads the site under its own artifact name.
 
 ## Change the kit
 

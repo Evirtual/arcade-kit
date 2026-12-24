@@ -28,6 +28,15 @@ test('the reusable workflow says the same release as package.json', () => {
   assert.equal(wf.match(/KIT_WORKFLOW_VERSION: '([^']+)'/)[1], pkg.version);
 });
 
+test('the deploy looks for the artifact it uploaded, under a name of its own per attempt', () => {
+  const wf = readFileSync(join(root, '.github', 'workflows', 'deploy.yml'), 'utf8');
+  const up = wf.match(/upload-pages-artifact@\S+\s+with:\s+name: (.+)/)[1].trim();
+  assert.match(up, /github\.run_attempt/);
+  const names = [...wf.matchAll(/artifact_name: (.+)/g)].map(m => m[1].trim());
+  assert.deepEqual(names, [up, up]);
+  assert.equal(wf.match(/uses: actions\/deploy-pages@/g).length, names.length);
+});
+
 test('--version prints the package version', () => {
   const r = cli(root, '--version');
   assert.equal(r.status, 0);

@@ -1,7 +1,7 @@
 # Reusable test-and-deploy pipeline for the free-play games. A game calls it from its own deploy.yml:
 #   jobs:
 #     kit:
-#       uses: Evirtual/arcade-kit/.github/workflows/deploy.yml@v1.0.0
+#       uses: Evirtual/arcade-kit/.github/workflows/deploy.yml@vX.Y.Z
 # The caller sets the triggers, permissions (contents: read, pages: write, id-token: write) and concurrency.
 # Every run: engine tests, the served kit files match the pinned kit, the offline file list, and the in-browser
 # UI tests in Chromium. Only if all pass, and only for main, does the game go live on GitHub Pages,
@@ -12,14 +12,14 @@ on:
 
 env:
   # The release this file belongs to. Keep it equal to package.json's version (tests/kit.test.mjs checks).
-  KIT_WORKFLOW_VERSION: '1.0.1'
+  KIT_WORKFLOW_VERSION: '1.0.2'
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -52,19 +52,37 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       # a fresh checkout without node_modules: only the game's own files are published
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Stamp the release
         run: |
           short="${GITHUB_SHA::7}"
           sed -i "s/^const BUILD = 'dev';/const BUILD = '${short}';/" sw.js
           grep -q "const BUILD = '${short}';" sw.js
           printf '{"commit":"%s","date":"%s"}\n' "$short" "$(git show -s --format=%cI HEAD)" > version.json
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      # Named per attempt: "Re-run failed jobs" uploads again into the same run, and deploy-pages refuses to choose
+      # between two artifacts with one name
+      - uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: .
+      # GitHub sometimes does not list an artifact in the first second after its upload, so a failed deploy
+      # gets one more try. If the second try fails, the job fails.
       - id: deployment
-        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Wait before the second try
+        if: steps.deployment.outcome == 'failure'
+        run: |
+          echo "::warning::The first deploy try failed (see its log above). Trying once more."
+          sleep 20
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

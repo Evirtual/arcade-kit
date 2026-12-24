@@ -1,6 +1,6 @@
 {
   "name": "arcade-kit",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Shared tooling for the free-play browser games: offline cache, local server, UI test runner, gated Pages deploy.",
   "license": "UNLICENSED",
   "private": true,
