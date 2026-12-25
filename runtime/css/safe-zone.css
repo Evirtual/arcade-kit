@@ -12,7 +12,8 @@
   --bar-left:var(--safe-area-inset-left,env(safe-area-inset-left,0px));
   --safe-gap:12px;
   --safe-top:max(var(--bar-top),min(var(--bar-top) + var(--safe-gap),60px));
-  --safe-bottom:max(var(--bar-bottom),min(var(--bar-bottom) + var(--safe-gap),36px));
+  /* the last part: a bottom bar over 36px holds Back, Home and Recents, not a thin swipe line, so the gap comes back */
+  --safe-bottom:max(var(--bar-bottom),min(var(--bar-bottom) + var(--safe-gap),36px),min(2*var(--bar-bottom) - 36px,var(--bar-bottom) + var(--safe-gap)));
 }
 /* short screens, such as a phone on its side: every pixel of height counts, but never no gap */
 @media (max-height:480px){:root{--safe-gap:6px}}
