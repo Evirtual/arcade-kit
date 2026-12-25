@@ -44,7 +44,7 @@ What the served files do:
   "kit": "arcade-kit sync"
 },
 "devDependencies": {
-  "arcade-kit": "github:Evirtual/arcade-kit#v1.0.2"
+  "arcade-kit": "github:Evirtual/arcade-kit#v1.1.0"
 }
 ```
 
@@ -66,7 +66,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   kit:
-    uses: Evirtual/arcade-kit/.github/workflows/deploy.yml@v1.0.2
+    uses: Evirtual/arcade-kit/.github/workflows/deploy.yml@v1.1.0
 ```
 
 Commit `package-lock.json`: it pins the exact kit commit, and CI installs with `npm ci`.

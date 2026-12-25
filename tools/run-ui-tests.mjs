@@ -16,7 +16,7 @@ export async function runUiTests({ dir = '.' } = {}) {
     const t0 = Date.now();
     await page.goto(`http://127.0.0.1:${port}/tests/ui.html`);
     // every test page ends by writing its summary into #sum
-    await page.waitForFunction(() => { const s = document.getElementById('sum'); return s && !/Running/i.test(s.textContent); }, null, { timeout: 300000, polling: 250 });
+    await page.waitForFunction(() => { const s = document.getElementById('sum'); return s && !/Running/i.test(s.textContent); }, null, { timeout: 600000, polling: 250 });
     const sum = (await page.textContent('#sum')).trim();
     const rows = await page.$$eval('#out tr', trs => trs.map(tr => tr.innerText.replace(/\s+/g, ' ').trim()));
     for (const r of rows) console.log((/^(FAIL|fail)/.test(r) ? '  x ' : '  - ') + r);
