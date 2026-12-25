@@ -10,7 +10,7 @@ It comes in three parts:
 | --- | --- | --- |
 | Tools (`bin/`, `tools/`) | installed package, run with `npx arcade-kit ...` | local server, offline file list, UI test runner, sync |
 | Pipeline (`.github/workflows/deploy.yml`) | reusable workflow, `uses: ...@vX.Y.Z` | engine tests, kit file check, offline list check, UI tests in Chromium; then deploy to Pages |
-| Served files (`runtime/`) | copied into the game by `arcade-kit sync`, committed there | `sw.js` and `js/version.js`, which the live site must serve |
+| Served files (`runtime/`) | copied into the game by `arcade-kit sync`, committed there | `sw.js`, `js/version.js` and `css/safe-zone.css`, which the live site must serve |
 
 ## Commands
 
@@ -21,12 +21,13 @@ Run them in a game's folder (`npx arcade-kit help` lists them):
 | `arcade-kit serve <port> [dir]` | Static server on 127.0.0.1. Also takes the icon PNGs that `tools/icons.html` draws (`PUT /__icon/...`). |
 | `arcade-kit precache [--check]` | Writes `precache.json`, the files `sw.js` keeps for offline play. `--check` fails if it is out of date. |
 | `arcade-kit test-ui` | Runs `tests/ui.html` in a real browser and fails if any test fails, the page errors out, or nothing was tested. Locally it drives Microsoft Edge (`BROWSER_CHANNEL=chrome` for Chrome); in CI (`CI=true`) Playwright's own Chromium. |
-| `arcade-kit sync [--check]` | Copies `runtime/` (`sw.js`, `js/version.js`) into the game and refreshes `precache.json`. `--check` changes nothing and fails if the game's copies differ from the installed kit version. |
+| `arcade-kit sync [--check]` | Copies `runtime/` (`sw.js`, `js/version.js`, `css/safe-zone.css`) into the game and refreshes `precache.json`. `--check` changes nothing and fails if the game's copies differ from the installed kit version. |
 | `arcade-kit install-browser [--with-deps]` | Downloads the Chromium build that matches the pinned `playwright-core` (CI uses this). |
 | `arcade-kit bump vX.Y.Z` | Moves a game to another kit release: `npm install`s the tag, rewrites the `uses:` line in `.github/workflows/deploy.yml`, and runs the new kit's `sync`. |
 
 What the served files do:
 
+- `css/safe-zone.css`: how far every game keeps from the phone's bars. Link it before the game's own CSS and use `var(--safe-top)` and `var(--safe-bottom)`: the bar's size plus the same gap everywhere.
 - `sw.js`: offline cache. Caches are named after the game's folder, so games on the same address never delete each other's. `BUILD` is stamped with the commit id on deploy, so each release starts a fresh cache.
 - `js/version.js`: `showVersion(el)` writes the release commit and date from `version.json`, which the deploy writes.
 

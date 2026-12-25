@@ -53,7 +53,7 @@ test('sync --check fails on a fresh game, sync copies, then --check passes', () 
   const dir = game();
   let r = cli(dir, 'sync', '--check');
   assert.equal(r.status, 1);
-  assert.match(r.stderr, /js\/version\.js, sw\.js differ/);
+  assert.match(r.stderr, /css\/safe-zone\.css, js\/version\.js, sw\.js differ/);
   r = cli(dir, 'sync');
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(readFileSync(join(dir, 'sw.js')), readFileSync(join(root, 'runtime', 'sw.js')));
@@ -77,7 +77,7 @@ test('precache writes the list sync made, and --check catches a new file', () =>
   const dir = game();
   assert.equal(cli(dir, 'sync').status, 0);
   assert.deepEqual(JSON.parse(readFileSync(join(dir, 'precache.json'), 'utf8')),
-    ['./', 'index.html', 'manifest.webmanifest', 'js/game.js', 'js/version.js']);
+    ['./', 'index.html', 'manifest.webmanifest', 'css/safe-zone.css', 'js/game.js', 'js/version.js']);
   assert.equal(cli(dir, 'precache', '--check').status, 0);
   writeFileSync(join(dir, 'js', 'more.js'), '');
   assert.equal(cli(dir, 'precache', '--check').status, 1);

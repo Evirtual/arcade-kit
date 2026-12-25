@@ -15,7 +15,7 @@ const HELP = `arcade-kit ${kit.version}: run it in a game's folder.
   arcade-kit serve <port> [dir]     static server on 127.0.0.1 (also takes icon PNGs from tools/icons.html)
   arcade-kit precache [--check]     write precache.json, the offline file list; --check fails if it is out of date
   arcade-kit test-ui                run tests/ui.html in a real browser; fails if any test fails or none ran
-  arcade-kit sync [--check]         copy sw.js and js/version.js from this kit version, refresh precache.json;
+  arcade-kit sync [--check]         copy the served files (sw.js, js/version.js, css/safe-zone.css) from this kit version, refresh precache.json;
                                     --check changes nothing and fails if the game's copies differ
   arcade-kit install-browser [--with-deps]   download the Chromium the UI tests use in CI
   arcade-kit bump <tag>             move the game to another kit release: package.json, the deploy workflow, sync

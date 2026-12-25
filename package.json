@@ -19,7 +19,7 @@
   },
   "scripts": {
     "test": "node --test tests/kit.test.mjs",
-    "test:browser": "node --test tests/sw.browser.mjs"
+    "test:browser": "node --test tests/sw.browser.mjs tests/safe-zone.browser.mjs"
   },
   "dependencies": {
     "playwright-core": "1.49.1"
