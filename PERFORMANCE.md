@@ -15,7 +15,7 @@ The Pixel 6 (90) is the phone to be smooth on.
 | Moment | Aim |
 | --- | --- |
 | Playing, scrolling, dragging | No visible stutter; nearly every frame within the phone's own time |
-| The busiest moment (a big win, a chain of explosions, all powers at once) | No frame over 50 ms, and late frames never several in a row |
+| The busiest moment (a big win, a chain of explosions, all powers at once) | No frame over 50 ms after the first few moves (the first use of an effect is often slower), and late frames never several in a row |
 | A tap | Something visible within 100 ms |
 | Waiting for the player | Next to no work: only the small movements the game chose to have |
 | Hidden: behind a full screen or the Menu, or the app in the background | No animation, no drawing, no sound |
@@ -28,7 +28,10 @@ These are goals, not measurements. Numbers from a computer are estimates; only a
   can make the phone redraw the thing on every frame. For a glow that pulses, draw the glow once on its own layer and
   fade that layer.
 - Shadows, blurs and glows on moving things belong in the picture, not in CSS.
-- `will-change` only where a measurement shows it helps, and gone when the movement ends. Every layer costs memory.
+- A bar that fills slides or stretches with `transform`; it never animates its `width`. In Pebble Tide that one bar was the
+  biggest cause of lag, because it laid out the whole page on every frame.
+- `will-change`: measure before adding it and before removing it. Every layer costs memory, but in Pebble Tide taking it
+  off the pieces made things worse.
 - To play something faster, give its animations shorter times when they are made. Don't go through every running
   animation to change its speed.
 - Finished effects are removed from the page straight away.
@@ -52,6 +55,8 @@ These are goals, not measurements. Numbers from a computer are estimates; only a
 - Endless animations are few, small and paused when nobody can see them (`visibilitychange`, the Menu, a full screen on
   top).
 - No timers that keep checking for something; react to the event.
+- The sound engine sleeps after a few quiet seconds and wakes at a touch.
+- Take a page that is fully covered out of the drawing (`display: none`): then it costs nothing.
 - Lowering the frame rate changes how movement feels, so that is the owner's choice too.
 
 ## How to check
@@ -62,6 +67,7 @@ These are goals, not measurements. Numbers from a computer are estimates; only a
    frames, the longest frame, time in script, layout, paint and drawing, layers, and how many effects are alive. Also
    once in a visible browser window with the graphics card on. One measurement at a time on the computer.
 3. **Change one thing, measure again**, and keep only what helps. Say which suspects turned out to be innocent.
+   Measure with a slow processor and with slow graphics: a fix can help one and hurt the other.
 4. **Compare the pictures**: the same moment before and after must look the same and end with the same score.
 5. **Also measure waiting**: a minute of nothing should cost next to nothing.
 6. **Prove it on a phone**, over a cable or Android's wireless debugging. Until then, say "faster in our tests", not
