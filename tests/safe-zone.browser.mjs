@@ -22,5 +22,14 @@ test('a small bar gets a gap, a tall one is enough by itself, and nothing goes u
     assert.deepEqual(await zone(412, 919, 66, 36), ['66px', '36px'], 'tall bars, as on a Pixel 10 Pro');
     for (let bar = 0; bar <= 80; bar += 4) { const z = (await zone(412, 919, bar, bar)).map(parseFloat); assert.ok(z.every(v => v >= bar && v >= 12 && v <= bar + 12), bar + ': ' + z); }
     assert.deepEqual(await zone(851, 393, 24, 24), ['30px', '30px'], 'on its side');
+    const sides = (left, right) => page.evaluate(([left, right]) => {
+      const r = document.documentElement.style; r.setProperty('--safe-area-inset-left', left + 'px'); r.setProperty('--safe-area-inset-right', right + 'px');
+      const e = document.getElementById('a'); e.style.paddingLeft = e.style.paddingRight = 'max(10px,var(--safe-side))';
+      const s = getComputedStyle(e); return [s.paddingLeft, s.paddingRight];
+    }, [left, right]);
+    assert.deepEqual(await sides(66, 0), ['66px', '66px'], 'camera on the left: still in the middle');
+    assert.deepEqual(await sides(0, 66), ['66px', '66px'], 'camera on the right');
+    assert.deepEqual(await sides(66, 48), ['66px', '66px'], 'camera on one side, buttons on the other');
+    assert.deepEqual(await sides(0, 0), ['10px', '10px'], 'nothing at the sides');
   } finally { await browser.close(); }
 });
