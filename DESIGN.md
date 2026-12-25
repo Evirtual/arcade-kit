@@ -46,7 +46,7 @@ there too, and it has no top row at all on a phone. What counts is that a differ
 - Buttons are at least 40px high and wide. Board squares and number keys may be smaller where the screen leaves no
   choice.
 - Nothing jumps. What moves with the finger keeps moving smoothly when the next thing takes over.
-- When a phone lags, change how something is drawn, not what the player sees.
+- When a phone lags, change how something is drawn, not what the player sees. [PERFORMANCE.md](PERFORMANCE.md) has the rest.
 - `prefers-reduced-motion` is respected.
 
 ## Honest numbers

@@ -4,7 +4,7 @@ Shared tooling for the free-play browser games: Nightcap, Velvet River, Lucky Fo
 Pebble Tide and Chime Rush 40. Each game installs it as a dev dependency from this GitHub repo, pinned to
 a release tag. There is no npm registry and no build step.
 
-How the games should look and behave is in [DESIGN.md](DESIGN.md).
+How the games should look and behave is in [DESIGN.md](DESIGN.md), how they stay smooth in [PERFORMANCE.md](PERFORMANCE.md).
 
 It comes in three parts:
 
