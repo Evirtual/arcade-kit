@@ -32,6 +32,9 @@ These are goals, not measurements. Numbers from a computer are estimates; only a
 - To play something faster, give its animations shorter times when they are made. Don't go through every running
   animation to change its speed.
 - Finished effects are removed from the page straight away.
+- **Move by time, not by frame.** A step per frame runs 1.5 times as fast on a 90 Hz screen and twice as fast at 120 Hz.
+  Use the time since the last frame, so every phone shows the same speed: the one the game has at 60 Hz (the owner's
+  choice, for the coins and keys on the win screens). The movement still uses every frame the screen can show.
 
 ## Many things at once
 
