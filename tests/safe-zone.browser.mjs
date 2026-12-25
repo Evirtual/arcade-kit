@@ -1,4 +1,4 @@
-// The safe zone in a real browser: the gap is added to the phone's bar, whatever its size.  npm run test:browser
+// The safe zone in a real browser: a small bar gets a gap, a tall one needs none.  npm run test:browser
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -6,7 +6,7 @@ import { chromium } from 'playwright-core';
 
 const css = readFileSync(new URL('../runtime/css/safe-zone.css', import.meta.url), 'utf8');
 
-test('the zone is the bar plus the gap, with a swipe bar, buttons, or no bar', async () => {
+test('a small bar gets a gap, a tall one is enough by itself, and nothing goes under a bar', async () => {
   const browser = await chromium.launch(process.env.CI ? {} : { channel: process.env.BROWSER_CHANNEL || 'msedge' });
   try {
     const page = await browser.newPage();
@@ -18,7 +18,9 @@ test('the zone is the bar plus the gap, with a swipe bar, buttons, or no bar', a
     }, [top, bottom]));
     assert.deepEqual(await zone(412, 919, null, null), ['12px', '12px'], 'a browser without bars');
     assert.deepEqual(await zone(412, 919, 48, 24), ['60px', '36px'], 'swipe bar');
-    assert.deepEqual(await zone(393, 851, 32, 48), ['44px', '60px'], 'three buttons');
+    assert.deepEqual(await zone(393, 851, 32, 48), ['44px', '48px'], 'three buttons');
+    assert.deepEqual(await zone(412, 919, 66, 36), ['66px', '36px'], 'tall bars, as on a Pixel 10 Pro');
+    for (let bar = 0; bar <= 80; bar += 4) { const z = (await zone(412, 919, bar, bar)).map(parseFloat); assert.ok(z.every(v => v >= bar && v >= 12 && v <= bar + 12), bar + ': ' + z); }
     assert.deepEqual(await zone(851, 393, 24, 24), ['30px', '30px'], 'on its side');
   } finally { await browser.close(); }
 });
