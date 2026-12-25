@@ -44,7 +44,7 @@ What the served files do:
   "kit": "arcade-kit sync"
 },
 "devDependencies": {
-  "arcade-kit": "github:Evirtual/arcade-kit#v1.1.0"
+  "arcade-kit": "github:Evirtual/arcade-kit#v1.2.0"
 }
 ```
 
@@ -66,7 +66,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   kit:
-    uses: Evirtual/arcade-kit/.github/workflows/deploy.yml@v1.1.0
+    uses: Evirtual/arcade-kit/.github/workflows/deploy.yml@v1.2.0
 ```
 
 Commit `package-lock.json`: it pins the exact kit commit, and CI installs with `npm ci`.
@@ -97,8 +97,8 @@ GitHub also works: each attempt uploads the site under its own artifact name.
 2. Commit, then tag and push:
 
    ```
-   git tag v1.1.0
-   git push origin main v1.1.0
+   git tag v1.2.0
+   git push origin main v1.2.0
    ```
 
    Pushing the kit deploys nothing. Games only change when they are bumped.
@@ -111,7 +111,7 @@ the pipeline and the package disagree.
 In the game's folder:
 
 ```
-npx arcade-kit bump v1.1.0
+npx arcade-kit bump v1.2.0
 npm test
 npm run test:ui
 ```

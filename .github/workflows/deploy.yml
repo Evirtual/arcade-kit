@@ -12,7 +12,7 @@ on:
 
 env:
   # The release this file belongs to. Keep it equal to package.json's version (tests/kit.test.mjs checks).
-  KIT_WORKFLOW_VERSION: '1.1.0'
+  KIT_WORKFLOW_VERSION: '1.2.0'
 
 jobs:
   test:
