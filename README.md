@@ -1,8 +1,10 @@
 # arcade-kit
 
-Shared tooling for the free-play browser games: Nightcap 21, Velvet River 6, Lucky Foil 5, Jade Lattice 9,
-Lilac Lantern 18 and Chime Rush 40. Each game installs it as a dev dependency from this GitHub repo, pinned to
+Shared tooling for the free-play browser games: Nightcap, Velvet River, Lucky Foil, Jade Lattice, Lilac Lantern,
+Pebble Tide and Chime Rush 40. Each game installs it as a dev dependency from this GitHub repo, pinned to
 a release tag. There is no npm registry and no build step.
+
+How the games should look and behave is in [DESIGN.md](DESIGN.md).
 
 It comes in three parts:
 
