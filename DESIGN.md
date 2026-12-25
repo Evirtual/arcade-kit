@@ -1,7 +1,11 @@
-# Design rules
+# Design guide
 
-What every game in the arcade does the same way, so a player who knows one knows them all. A new game starts from
-this list. Each rule came from playing the games on a real phone. Change a rule here first, then in the games.
+What the games in the arcade usually share, so a player who knows one finds their way in the others. A new game starts
+from this list. Most of it came from playing the games on a real phone.
+
+**These are defaults, not strict rules.** A game may do it differently when that suits the game better, and nothing here
+blocks a release by itself. Chime Rush 40 is the example: a slot machine has its controls at the bottom, so its Menu is
+there too, and it has no top row at all on a phone. What counts is that a difference is chosen, not an accident.
 
 ## The screen
 
@@ -17,8 +21,8 @@ this list. Each rule came from playing the games on a real phone. Change a rule 
 
 ## The top row
 
-- Menu on the left, the game's name in the middle, sound on the right. Exceptions: Jade Lattice has pause there, and
-  Chime Rush 40 has its Menu with the controls at the bottom.
+- Menu on the left, the game's name in the middle, sound on the right. Jade Lattice has pause there, and
+  Chime Rush 40 has no such row.
 - **Back and ? come together.** The question mark shows only where there is a back button. On a first screen there is
   neither, and the rules are in the Menu.
 
@@ -53,7 +57,7 @@ this list. Each rule came from playing the games on a real phone. Change a rule 
 
 ## Tests
 
-- A rule that can be measured has a test in the game's `tests/ui.html`: upright and sideways, with bars faked through
+- Each game tests what it chose to do in its own `tests/ui.html`: upright and sideways, with bars faked through
   `--safe-area-inset-*`, on small and large screens.
 - Compare positions and sizes within the same page, not with numbers saved from another computer: browsers and fonts
   differ, and players have older browsers too.
