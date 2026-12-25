@@ -46,6 +46,8 @@ These are goals, not measurements. Numbers from a computer are estimates; only a
 - Effects that repeat (drops, sparks, coins) share one canvas and one frame loop, not an element and a timer each.
 - On a canvas: draw a picture once at the size it is needed, then copy it. That goes above all for SVG pictures, text
   and gradients. No `shadowBlur`. No more than 2 canvas pixels per screen pixel.
+- Making pictures ahead of time: `canvas.toBlob` waits for spare time, so in a page that always moves 28 small pictures
+  took over 10 seconds. `toDataURL` took about half a second (Chime Rush 40).
 - Set an upper limit for how many effects can be alive, and check what the busiest moment really reaches.
 - Start long work (saving, building the next screen) before or after the big moment, not in it.
 
@@ -67,7 +69,9 @@ These are goals, not measurements. Numbers from a computer are estimates; only a
    frames, the longest frame, time in script, layout, paint and drawing, layers, and how many effects are alive. Also
    once in a visible browser window with the graphics card on. One measurement at a time on the computer.
 3. **Change one thing, measure again**, and keep only what helps. Say which suspects turned out to be innocent.
-   Measure with a slow processor and with slow graphics: a fix can help one and hurt the other.
+   Measure with a slow processor and with slow graphics: a fix can help one and hurt the other. Look at the longest
+   frame as well as the average: a fix can make the average better and the big moment worse. A fix that helped one game
+   can hurt another: ready-made coin pictures were kept in Lucky Foil and dropped in Chime Rush 40.
 4. **Compare the pictures**: the same moment before and after must look the same and end with the same score.
 5. **Also measure waiting**: a minute of nothing should cost next to nothing.
 6. **Prove it on a phone**, over a cable or Android's wireless debugging. Until then, say "faster in our tests", not
