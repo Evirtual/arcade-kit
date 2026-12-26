@@ -34,6 +34,21 @@ there too, and it has no top row at all on a phone. What counts is that a differ
 - The version is in there, so a player can say which one they have.
 - Android's back button and Esc close it.
 
+What is inside follows one pattern, in each game's own colours:
+
+- **Sections with headings.** Each group in a tab has a short heading in Bungee, small, in the game's accent colour, and
+  the space between groups is the same all the way down.
+- **Numbers are tiles**: a big value with a small label under it, two or three in a row, not a sentence with numbers in
+  it. Words agree with the number: "1 spin", "2 spins".
+- **What is going on now is a card**: a heading and labelled fields, such as level, time and mistakes.
+- **A setting is a row**: its name on the left, the switch or choice on the right, and any help text under the name, at
+  least 13px and easy to read against the background.
+- **Choices such as levels and themes** have a readable name; a second line under it is at least 12px.
+- **Type sizes**: normal text is 14 to 15px, and nothing is smaller than 12px.
+- **Buttons sit in a grid or fill the width**, not loose on a line.
+- **No large empty part.** What is in a tab stays together. A short tab gets something the player can use, such as the
+  current game, the results so far or quick settings, not filler.
+
 ## Text
 
 - **Same place, same style.** A line that shows different messages keeps one size, weight, case, spacing and position.
