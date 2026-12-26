@@ -48,6 +48,8 @@ What is inside follows one pattern, in each game's own colours:
 - **Buttons sit in a grid or fill the width**, not loose on a line.
 - **No large empty part.** What is in a tab stays together. A short tab gets something the player can use, such as the
   current game, the results so far or quick settings, not filler.
+- **The website offers the Android app**: `https://arcade.edgarasneverdauskas.com/apk/<name>.apk`, called a test app, with
+  its size. Inside the Android app itself (`window.Capacitor`) it is hidden.
 
 ## Text
 
