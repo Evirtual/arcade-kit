@@ -43,6 +43,8 @@ These are goals, not measurements. Numbers from a computer are estimates; only a
 
 - **Measure the page once, then change it.** Read positions and sizes once per step and reuse them. Reading after each
   change, in a loop, makes the browser lay out the page again each time.
+- **Fit texts once per action**, after everything has changed. Velvet River's table measured its texts up to four times
+  after every action, and that was its biggest cause of lag; the robots' thinking, the main suspect, was innocent.
 - Effects that repeat (drops, sparks, coins) share one canvas and one frame loop, not an element and a timer each.
 - On a canvas: draw a picture once at the size it is needed, then copy it. That goes above all for SVG pictures, text
   and gradients. No `shadowBlur`. No more than 2 canvas pixels per screen pixel.
