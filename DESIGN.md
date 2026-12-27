@@ -25,6 +25,10 @@ there too, and it has no top row at all on a phone. What counts is that a differ
   Chime Rush 40 has no such row.
 - **Back and ? come together.** The question mark shows only where there is a back button. On a first screen there is
   neither, and the rules are in the Menu.
+- **Android's back gesture does what the back arrow does.** What lies on top closes first (Menu, question, celebration),
+  then it goes one screen back, and only from the first screen does it leave the game. The app hears back in
+  its own `app/native.js`; the website and the installed web version need one history entry while there is a step to go
+  back to. The two must not count double.
 
 ## The Menu
 
