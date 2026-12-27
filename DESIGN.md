@@ -83,4 +83,7 @@ What is inside follows one pattern, in each game's own colours:
   `--safe-area-inset-*`, on small and large screens.
 - Compare positions and sizes within the same page, not with numbers saved from another computer: browsers and fonts
   differ, and players have older browsers too.
+- **Cover everything, not only the example.** List every state, every order a player can do things in and every animation,
+  then check them all. Look at the pictures too, also in the middle of a movement: a thing must start where it was, end
+  where it belongs and move the way it would in real life. Say what was not checked.
 - A new test must fail on the old code.
