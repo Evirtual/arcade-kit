@@ -112,3 +112,18 @@ test('bump refuses a tag that is not vX.Y.Z and changes nothing', () => {
   assert.equal(readFileSync(join(dir, '.github', 'workflows', 'deploy.yml'), 'utf8'), wf);
   rmSync(dir, { recursive: true });
 });
+
+test('the version line shows the app\'s number, or the commit where there is none', async () => {
+  const src = readFileSync(join(root, 'runtime', 'js', 'version.js'), 'utf8');
+  const show = async v => {
+    const el = {};
+    new Function('fetch', 'el', `${src}\nshowVersion(el)`)(async () => ({ ok: true, json: async () => v }), el);
+    await new Promise(r => setTimeout(r, 5));
+    return el.textContent.split(' \u00b7 ')[0];
+  };
+  const date = '2026-12-27T13:09:53+07:00';
+  assert.equal(await show({ version: '1.0.10', commit: 'a74fc4c', date }), 'Version 1.0.10');
+  assert.equal(await show({ version: '', commit: 'a74fc4c', date }), 'Version a74fc4c');
+  assert.equal(await show({ commit: '1.0.10 (a74fc4c)', date }), 'Version 1.0.10');
+  assert.equal(await show({ commit: '1.0.10 (a74fc4c, changed since)', date }), 'Version 1.0.10 (a74fc4c, changed since)');
+});

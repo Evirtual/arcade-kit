@@ -31,7 +31,7 @@ What the served files do:
 
 - `css/safe-zone.css`: how far every game keeps from the phone's bars. Link it before the game's own CSS and use `var(--safe-top)` and `var(--safe-bottom)`: the bar's own size, plus a gap when the bar is small. Left and right, use `var(--safe-side)` on both sides, so a phone on its side, with its camera strip on one side, still shows the game in the middle. It goes by the sizes the phone reports, never by model.
 - `sw.js`: offline cache. Caches are named after the game's folder, so games on the same address never delete each other's. `BUILD` is stamped with the commit id on deploy, so each release starts a fresh cache.
-- `js/version.js`: `showVersion(el)` writes the release commit and date from `version.json`, which the deploy writes.
+- `js/version.js`: `showVersion(el)` writes the version number (the Android app's, or the commit where there is no app) and the date from `version.json`, which the deploy writes.
 
 ## A game's setup
 

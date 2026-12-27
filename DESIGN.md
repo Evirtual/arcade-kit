@@ -35,7 +35,8 @@ there too, and it has no top row at all on a phone. What counts is that a differ
 - On an upright phone it fills the screen, and its title and X sit on the same line as the game's own top row, so
   nothing jumps when it opens.
 - **Rules are easy to find**, under the name Rules, with prizes or winning combinations first where a game has them.
-- The version is in there, so a player can say which one they have.
+- **The version is the last line of the Menu, on every tab**: "Version 1.0.11 · 27 Dec 2026", the same number on the
+  website and in the app. The arcade shows it on the back of each cabinet.
 - Android's back button and Esc close it.
 
 What is inside follows one pattern, in each game's own colours:
