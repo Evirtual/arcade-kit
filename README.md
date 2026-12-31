@@ -1,4 +1,16 @@
+<div align="center">
+
+<img src="https://arcade.edgarasneverdauskas.com/icon-192.png" width="112" alt="">
+
 # arcade-kit
+
+The parts all seven arcade games share
+
+[![Version](https://img.shields.io/github/v/tag/Evirtual/arcade-kit?label=version&color=8a63d2)](https://github.com/Evirtual/arcade-kit/tags)
+
+[**See the arcade**](https://arcade.edgarasneverdauskas.com/) · [Design guide](DESIGN.md) · [Performance guide](PERFORMANCE.md)
+
+</div>
 
 Shared tooling for the free-play browser games: Nightcap, Velvet River, Lucky Foil, Jade Lattice, Lilac Lantern,
 Pebble Tide and Chime Rush 40. Each game installs it as a dev dependency from this GitHub repo, pinned to
@@ -30,7 +42,7 @@ Run them in a game's folder (`npx arcade-kit help` lists them):
 What the served files do:
 
 - `css/safe-zone.css`: how far every game keeps from the phone's bars. Link it before the game's own CSS and use `var(--safe-top)` and `var(--safe-bottom)`: the bar's own size, plus a gap when the bar is small. Left and right, use `var(--safe-side)` on both sides, so a phone on its side, with its camera strip on one side, still shows the game in the middle. It goes by the sizes the phone reports, never by model.
-- `sw.js`: offline cache. Caches are named after the game's folder, so games on the same address never delete each other's. `BUILD` is stamped with the commit id on deploy, so each release starts a fresh cache.
+- `sw.js`: offline cache. Caches are named after the game's path, so games on the same address never delete each other's. `BUILD` is stamped with the commit id on deploy, so each release starts a fresh cache.
 - `js/version.js`: `showVersion(el)` writes the version number (the Android app's, or the commit where there is no app) and the date from `version.json`, which the deploy writes.
 
 ## A game's setup
@@ -46,7 +58,7 @@ What the served files do:
   "kit": "arcade-kit sync"
 },
 "devDependencies": {
-  "arcade-kit": "github:Evirtual/arcade-kit#v1.2.0"
+  "arcade-kit": "github:Evirtual/arcade-kit#v1.3.0"
 }
 ```
 
@@ -68,13 +80,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   kit:
-    uses: Evirtual/arcade-kit/.github/workflows/deploy.yml@v1.2.0
+    uses: Evirtual/arcade-kit/.github/workflows/deploy.yml@v1.3.0
 ```
 
 Commit `package-lock.json`: it pins the exact kit commit, and CI installs with `npm ci`.
 Each game's Pages source must be "GitHub Actions" (Settings, Pages).
 
-The pipeline only deploys pushes to `main`. A pull request, or "Run workflow" on another branch, runs the tests
+The pipeline only deploys `main`: on a push, or with "Run workflow" there. A pull request, or "Run workflow" on another branch, runs the tests
 without deploying.
 
 If a deploy fails after the tests passed, the pipeline tries it once more by itself. "Re-run failed jobs" on
@@ -84,7 +96,7 @@ GitHub also works: each attempt uploads the site under its own artifact name.
 
 1. Edit here. Served files live in `runtime/`, tools in `tools/`, the command line in `bin/arcade-kit.mjs`,
    the pipeline in `.github/workflows/deploy.yml`.
-2. `npm test` runs the kit's own tests. If you change `runtime/sw.js`, also run `npm run test:browser` (Edge locally): it
+2. `npm test` runs the kit's own tests. If you change `runtime/sw.js` or `runtime/css/safe-zone.css`, also run `npm run test:browser` (Edge locally): it
    checks against a server that caches like GitHub Pages that a release shows at once, on a new visit and on reload,
    that offline play still works, and that a new BUILD precaches the new files.
 3. To try an unreleased change in a game before tagging: `npm pack` here, then in the game
@@ -99,8 +111,8 @@ GitHub also works: each attempt uploads the site under its own artifact name.
 2. Commit, then tag and push:
 
    ```
-   git tag v1.2.0
-   git push origin main v1.2.0
+   git tag vX.Y.Z
+   git push origin main vX.Y.Z
    ```
 
    Pushing the kit deploys nothing. Games only change when they are bumped.
@@ -113,7 +125,7 @@ the pipeline and the package disagree.
 In the game's folder:
 
 ```
-npx arcade-kit bump v1.2.0
+npx arcade-kit bump v1.3.0
 npm test
 npm run test:ui
 ```
